@@ -1,10 +1,8 @@
 # Archipelago
 
-**A legacy PHP refactoring framework compatible with PHP 5.0.0 through to current PHP versions.**
+**A PHP refactoring framework for legacy codebases, compatible with all versions from 5.0.0 onwards.**
 
-Archipelago is a small framework that helps developers incrementally refactor legacy/spaghetti PHP applications.
-
-It provides a structured approach to extracting functionality from an existing application, moving it into isolated self-contained areas called **Islands**, and progressively replacing those Islands as the original logic of the application is rediscovered. All without requiring an application rewrite.
+Archipelago is a small framework that helps developers incrementally refactor legacy/spaghetti PHP applications. It provides a structured approach to extracting functionality from an existing application, moving it into isolated self-contained areas called **Islands**, and progressively replacing those Islands as the original logic of the application is rediscovered. All without requiring an application rewrite.
 
 ```mermaid
 flowchart TB
