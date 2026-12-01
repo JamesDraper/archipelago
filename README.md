@@ -275,20 +275,20 @@ interface Archipelago_Island
 }
 ```
 
-The `getBootstrapper`, `getConfigurator`, and `getAdapter` methods may return null if any/all are not needed. The must return an Ingress class. Each universe must have a unique name which is used then registering it, and running it with a request.
+The `getBootstrapper`, `getConfigurator`, and `getAdapter` methods may return null if any/all are not needed. The must return an Ingress class. Each Island must have a unique name which is used then registering it, and running it with a request.
 
 The name must:
 - not be empty.
 - start with a lowercase letter.
 - contain only lowercase letters, numbers, dots, and underscores.
 
-Universes are registered like this:
+Islands are registered like this:
 
 ```php
-Archipelago::register($universe);
+Archipelago::register($island);
 ```
 
-Universes are run like this:
+Islands are run like this:
 
 ```php
 $outerResponse = Archipelago::run('island.name', $outerRequest);
