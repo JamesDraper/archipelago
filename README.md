@@ -275,7 +275,7 @@ interface Archipelago_Island
 }
 ```
 
-The `getBootstrapper`, `getConfigurator`, and `getAdapter` methods may return null if any/all are not needed. The must return an Ingress class. Each Island must have a unique name which is used then registering it, and running it with a request.
+The `getBootstrapper`, `getConfigurator`, and `getAdapter` methods may return null if any/all are not needed. The Island must return an Ingress class. Each Island must have a unique name which is used then registering it, and running it with a request.
 
 The name must:
 - not be empty.
