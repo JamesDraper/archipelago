@@ -47,18 +47,12 @@ class Archipelago_Internal_Validator_Validator
             $typeExceptionFactory = Archipelago_Internal_ExceptionFactory_TypeExceptionFactory::getInstance();
             $badValueExceptionFactory = Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory::getInstance();
 
-            $nameValidator = new Archipelago_Internal_Validator_NameValidator($typeExceptionFactory, $badValueExceptionFactory);
-            $ingressValidator = new Archipelago_Internal_Validator_IngressValidator($typeExceptionFactory);
-            $bootstrapperValidator = new Archipelago_Internal_Validator_BootstrapperValidator($typeExceptionFactory);
-            $configuratorValidator = new Archipelago_Internal_Validator_ConfiguratorValidator($typeExceptionFactory);
-            $adapterValidator = new Archipelago_Internal_Validator_AdapterValidator($typeExceptionFactory);
-
             self::$instance = new self(
-                $nameValidator,
-                $ingressValidator,
-                $bootstrapperValidator,
-                $configuratorValidator,
-                $adapterValidator
+                new Archipelago_Internal_Validator_NameValidator($typeExceptionFactory, $badValueExceptionFactory),
+                new Archipelago_Internal_Validator_IngressValidator($typeExceptionFactory),
+                new Archipelago_Internal_Validator_BootstrapperValidator($typeExceptionFactory),
+                new Archipelago_Internal_Validator_ConfiguratorValidator($typeExceptionFactory),
+                new Archipelago_Internal_Validator_AdapterValidator($typeExceptionFactory)
             );
         }
 
