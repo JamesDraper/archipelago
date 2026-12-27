@@ -30,10 +30,16 @@
     },
     "scripts": {
         "test": [
-            "@phpunit",
             "@phpstan",
+            "@phpunit",
             "@php-cs-fixer"
         ],
+        "phpstan": [
+            "@phpstan.src",
+            "@phpstan.test"
+        ],
+        "phpstan.src": "phpstan analyze -c phpstan.neon.src.dist",
+        "phpstan.test": "phpstan analyze -c phpstan.neon.test.dist",
         "phpunit": [
             "@phpunit.type-formatter",
             "@phpunit.unit",
@@ -43,12 +49,6 @@
         "phpunit.type-formatter": "phpunit --testsuite=type-formatter",
         "phpunit.unit": "phpunit --testsuite=unit",
         "phpunit.integration": "phpunit --testsuite=integration",
-        "phpstan": [
-            "@phpstan.src",
-            "@phpstan.test"
-        ],
-        "phpstan.src": "phpstan analyze -c phpstan.neon.src.dist",
-        "phpstan.test": "phpstan analyze -c phpstan.neon.test.dist",
         "php-cs-fixer": [
             "@php-cs-fixer.src",
             "@php-cs-fixer.test"

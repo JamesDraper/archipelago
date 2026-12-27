@@ -21,11 +21,11 @@ jobs:
       fail-fast: false
       matrix:
         script:
+          - phpstan.src
+          - phpstan.test
           - phpunit.type-formatter
           - phpunit.unit
           - phpunit.integration
-          - phpstan.src
-          - phpstan.test
           - php-cs-fixer.src
           - php-cs-fixer.test
     steps:
