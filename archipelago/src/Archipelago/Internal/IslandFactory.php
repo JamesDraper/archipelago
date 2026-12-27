@@ -37,10 +37,19 @@ class Archipelago_Internal_IslandFactory
     {
         if (self::$instance === null) {
             require_once dirname(__FILE__) . '/ExceptionFactory/TypeExceptionFactory.php';
-            require_once dirname(__FILE__) . '/Validator/Validator.php';
+            require_once dirname(__FILE__) . '/ExceptionFactory/BadValueExceptionFactory.php';
 
             $typeExceptionFactory = Archipelago_Internal_ExceptionFactory_TypeExceptionFactory::getInstance();
-            $validator = Archipelago_Internal_Validator_Validator::getInstance();
+            $badValueExceptionFactory = Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory::getInstance();
+
+            $validator = new Archipelago_Internal_Validator_Validator(
+                new Archipelago_Internal_Validator_NameValidator($typeExceptionFactory, $badValueExceptionFactory),
+                new Archipelago_Internal_Validator_IngressValidator($typeExceptionFactory),
+                new Archipelago_Internal_Validator_BootstrapperValidator($typeExceptionFactory),
+                new Archipelago_Internal_Validator_ConfiguratorValidator($typeExceptionFactory),
+                new Archipelago_Internal_Validator_AdapterValidator($typeExceptionFactory)
+            );
+
             $nullBootstrapper = new Archipelago_Internal_Boundary_NullBootstrapper();
             $nullConfigurator = new Archipelago_Internal_Boundary_NullConfigurator();
             $nullAdapter = new Archipelago_Internal_Boundary_NullAdapter($typeExceptionFactory);

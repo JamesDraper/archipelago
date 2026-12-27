@@ -25,6 +25,7 @@ require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/IngressValidato
 require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/BootstrapperValidator.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/ConfiguratorValidator.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/AdapterValidator.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/Validator.php';
 
 // Island
 require dirname(__FILE__) . '/src/Archipelago/Island.php';

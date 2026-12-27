@@ -6,11 +6,6 @@
 class Archipelago_Internal_Validator_Validator
 {
     /**
-     * @var self|null
-     */
-    private static $instance = null;
-
-    /**
      * @var Archipelago_Internal_Validator_NameValidator
      */
     private $nameValidator;
@@ -34,30 +29,6 @@ class Archipelago_Internal_Validator_Validator
      * @var Archipelago_Internal_Validator_AdapterValidator
      */
     private $adapterValidator;
-
-    /**
-     * @return self
-     */
-    public static function getInstance()
-    {
-        if (self::$instance === null) {
-            require_once dirname(__FILE__) . '/../ExceptionFactory/TypeExceptionFactory.php';
-            require_once dirname(__FILE__) . '/../ExceptionFactory/BadValueExceptionFactory.php';
-
-            $typeExceptionFactory = Archipelago_Internal_ExceptionFactory_TypeExceptionFactory::getInstance();
-            $badValueExceptionFactory = Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory::getInstance();
-
-            self::$instance = new self(
-                new Archipelago_Internal_Validator_NameValidator($typeExceptionFactory, $badValueExceptionFactory),
-                new Archipelago_Internal_Validator_IngressValidator($typeExceptionFactory),
-                new Archipelago_Internal_Validator_BootstrapperValidator($typeExceptionFactory),
-                new Archipelago_Internal_Validator_ConfiguratorValidator($typeExceptionFactory),
-                new Archipelago_Internal_Validator_AdapterValidator($typeExceptionFactory)
-            );
-        }
-
-        return self::$instance;
-    }
 
     public function __construct(
         Archipelago_Internal_Validator_NameValidator $nameValidator,
