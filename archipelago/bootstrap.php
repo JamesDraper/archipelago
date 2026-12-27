@@ -14,6 +14,11 @@ require dirname(__FILE__) . '/src/Archipelago/Island/Boundary/Bootstrapper.php';
 require dirname(__FILE__) . '/src/Archipelago/Island/Boundary/Configurator.php';
 require dirname(__FILE__) . '/src/Archipelago/Island/Boundary/Adapter.php';
 
+// Null boundary
+require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullBootstrapper.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullConfigurator.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullAdapter.php';
+
 // Island
 require dirname(__FILE__) . '/src/Archipelago/Island.php';
 
