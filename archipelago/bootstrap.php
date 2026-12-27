@@ -19,6 +19,13 @@ require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullBootstrapper
 require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullConfigurator.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullAdapter.php';
 
+// Validators
+require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/NameValidator.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/IngressValidator.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/BootstrapperValidator.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/ConfiguratorValidator.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/AdapterValidator.php';
+
 // Island
 require dirname(__FILE__) . '/src/Archipelago/Island.php';
 

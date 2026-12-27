@@ -41,17 +41,17 @@ class Archipelago_Internal_Validator_Validator
     public static function getInstance()
     {
         if (self::$instance === null) {
-            require_once dirname(__FILE__) . '/NameValidator.php';
-            require_once dirname(__FILE__) . '/IngressValidator.php';
-            require_once dirname(__FILE__) . '/BootstrapperValidator.php';
-            require_once dirname(__FILE__) . '/ConfiguratorValidator.php';
-            require_once dirname(__FILE__) . '/AdapterValidator.php';
+            require_once dirname(__FILE__) . '/../ExceptionFactory/TypeExceptionFactory.php';
+            require_once dirname(__FILE__) . '/../ExceptionFactory/BadValueExceptionFactory.php';
 
-            $nameValidator = Archipelago_Internal_Validator_NameValidator::getInstance();
-            $ingressValidator = Archipelago_Internal_Validator_IngressValidator::getInstance();
-            $bootstrapperValidator = Archipelago_Internal_Validator_BootstrapperValidator::getInstance();
-            $configuratorValidator = Archipelago_Internal_Validator_ConfiguratorValidator::getInstance();
-            $adapterValidator = Archipelago_Internal_Validator_AdapterValidator::getInstance();
+            $typeExceptionFactory = Archipelago_Internal_ExceptionFactory_TypeExceptionFactory::getInstance();
+            $badValueExceptionFactory = Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory::getInstance();
+
+            $nameValidator = new Archipelago_Internal_Validator_NameValidator($typeExceptionFactory, $badValueExceptionFactory);
+            $ingressValidator = new Archipelago_Internal_Validator_IngressValidator($typeExceptionFactory);
+            $bootstrapperValidator = new Archipelago_Internal_Validator_BootstrapperValidator($typeExceptionFactory);
+            $configuratorValidator = new Archipelago_Internal_Validator_ConfiguratorValidator($typeExceptionFactory);
+            $adapterValidator = new Archipelago_Internal_Validator_AdapterValidator($typeExceptionFactory);
 
             self::$instance = new self(
                 $nameValidator,
