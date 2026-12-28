@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Validator;
 
 use Archipelago_Internal_Validator_NameValidator;
-use Archipelago_Internal_ExceptionFactory_TypeExceptionFactory;
+use Archipelago_Internal_TypeExceptionFactory;
 use Archipelago_BadValueException;
 use Archipelago_TypeException;
 use Archipelago_Island;
@@ -23,7 +23,7 @@ use stdClass;
 
 final class NameValidatorTest extends TestCase
 {
-    private Archipelago_Internal_ExceptionFactory_TypeExceptionFactory&MockInterface $typeExceptionFactory;
+    private Archipelago_Internal_TypeExceptionFactory&MockInterface $typeExceptionFactory;
 
     private Archipelago_Internal_Validator_NameValidator $validator;
 
@@ -149,7 +149,7 @@ final class NameValidatorTest extends TestCase
     {
         parent::setUp();
 
-        $this->typeExceptionFactory = Mockery::mock(Archipelago_Internal_ExceptionFactory_TypeExceptionFactory::class);
+        $this->typeExceptionFactory = Mockery::mock(Archipelago_Internal_TypeExceptionFactory::class);
         $this->validator = new Archipelago_Internal_Validator_NameValidator($this->typeExceptionFactory);
     }
 

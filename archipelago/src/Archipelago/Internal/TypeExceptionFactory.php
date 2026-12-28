@@ -3,7 +3,7 @@
 /**
  * @internal
  */
-class Archipelago_Internal_ExceptionFactory_TypeExceptionFactory
+class Archipelago_Internal_TypeExceptionFactory
 {
     /**
      * @param string|object $pathOrObject
@@ -73,9 +73,9 @@ class Archipelago_Internal_ExceptionFactory_TypeExceptionFactory
      */
     public function make($message)
     {
-        require_once dirname(__FILE__) . '/../../Exception.php';
-        require_once dirname(__FILE__) . '/../../BadValueException.php';
-        require_once dirname(__FILE__) . '/../../TypeException.php';
+        require_once dirname(__FILE__) . '/../Exception.php';
+        require_once dirname(__FILE__) . '/../BadValueException.php';
+        require_once dirname(__FILE__) . '/../TypeException.php';
 
         return new Archipelago_TypeException($message);
     }
@@ -119,7 +119,7 @@ class Archipelago_Internal_ExceptionFactory_TypeExceptionFactory
      */
     private function formatType($value)
     {
-        require_once dirname(__FILE__) . '/../TypeFormatter.php';
+        require_once dirname(__FILE__) . '/TypeFormatter.php';
 
         return Archipelago_Internal_TypeFormatter::format($value);
     }

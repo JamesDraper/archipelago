@@ -2,12 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\ExceptionFactory;
+namespace Tests\Unit;
 
-use Archipelago_Internal_ExceptionFactory_TypeExceptionFactory;
+use Archipelago_Internal_TypeExceptionFactory;
 use Archipelago_TypeException;
-
-use Tests\Unit\TestCase;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -35,7 +33,7 @@ use stdClass;
  */
 final class TypeExceptionFactoryTest extends TestCase
 {
-    private readonly Archipelago_Internal_ExceptionFactory_TypeExceptionFactory $factory;
+    private readonly Archipelago_Internal_TypeExceptionFactory $factory;
 
     #[Test]
     #[DataProvider('it_makes_an_argument_object_exception_provider')]
@@ -332,6 +330,6 @@ final class TypeExceptionFactoryTest extends TestCase
     {
         parent::setUp();
 
-        $this->factory = new Archipelago_Internal_ExceptionFactory_TypeExceptionFactory();
+        $this->factory = new Archipelago_Internal_TypeExceptionFactory();
     }
 }

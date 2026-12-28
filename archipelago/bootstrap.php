@@ -19,7 +19,7 @@ require dirname(__FILE__) . '/src/Archipelago/Exception.php';
 require dirname(__FILE__) . '/src/Archipelago/BadValueException.php';
 
 // Type Exception Factory
-require dirname(__FILE__) . '/src/Archipelago/Internal/ExceptionFactory/TypeExceptionFactory.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/TypeExceptionFactory.php';
 
 // Invoker
 require dirname(__FILE__) . '/src/Archipelago/Internal/Invoker.php';

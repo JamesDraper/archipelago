@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Boundary;
 
-use Archipelago_Internal_ExceptionFactory_TypeExceptionFactory;
+use Archipelago_Internal_TypeExceptionFactory;
 use Archipelago_Internal_Boundary_NullAdapter;
 use Archipelago_Island_Boundary_Adapter;
 use Archipelago_Island_Inner_Response;
@@ -24,7 +24,7 @@ use function get_class;
 
 final class NullAdapterTest extends TestCase
 {
-    private Archipelago_Internal_ExceptionFactory_TypeExceptionFactory&MockInterface $typeExceptionFactory;
+    private Archipelago_Internal_TypeExceptionFactory&MockInterface $typeExceptionFactory;
 
     private Archipelago_Internal_Boundary_NullAdapter $adapter;
 
@@ -109,7 +109,7 @@ final class NullAdapterTest extends TestCase
     {
         parent::setUp();
 
-        $this->typeExceptionFactory = Mockery::mock(Archipelago_Internal_ExceptionFactory_TypeExceptionFactory::class);
+        $this->typeExceptionFactory = Mockery::mock(Archipelago_Internal_TypeExceptionFactory::class);
 
         $this->adapter = new Archipelago_Internal_Boundary_NullAdapter($this->typeExceptionFactory);
     }
