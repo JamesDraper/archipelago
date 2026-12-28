@@ -26,6 +26,7 @@ require dirname(__FILE__) . '/src/Archipelago/BadValueException.php';
 require dirname(__FILE__) . '/src/Archipelago/TypeException.php';
 
 // Internal
+require dirname(__FILE__) . '/src/Archipelago/Internal/Root.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/TypeFormatter.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/TypeExceptionFactory.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/Invoker.php';
