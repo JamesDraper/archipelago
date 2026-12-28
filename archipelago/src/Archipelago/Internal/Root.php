@@ -57,7 +57,7 @@ class Archipelago_Internal_Root
 
             $islandFactory = new Archipelago_Internal_IslandFactory($validator, $nullBootstrapper, $nullConfigurator, $nullAdapter);
 
-            $unactivatedIslandRegistry = Archipelago_Internal_Registry_UnactivatedIslandRegistry::getInstance();
+            $unactivatedIslandRegistry = new Archipelago_Internal_Registry_UnactivatedIslandRegistry();
             $activatedIslandRegistry = Archipelago_Internal_Registry_ActivatedIslandRegistry::getInstance();
             $invoker = new Archipelago_Internal_Invoker($typeExceptionFactory);
 
