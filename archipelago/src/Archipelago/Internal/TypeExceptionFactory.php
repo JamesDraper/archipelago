@@ -73,10 +73,6 @@ class Archipelago_Internal_TypeExceptionFactory
      */
     public function make($message)
     {
-        require_once dirname(__FILE__) . '/../Exception.php';
-        require_once dirname(__FILE__) . '/../BadValueException.php';
-        require_once dirname(__FILE__) . '/../TypeException.php';
-
         return new Archipelago_TypeException($message);
     }
 
