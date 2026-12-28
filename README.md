@@ -1,6 +1,10 @@
 # Archipelago
 
 [![CI](https://github.com/JamesDraper/archipelago/actions/workflows/ci.yml/badge.svg)](https://github.com/JamesDraper/archipelago/actions/workflows/ci.yml)
+[![Latest version](https://img.shields.io/packagist/v/james-draper/archipelago)](https://packagist.org/packages/james-draper/archipelago)
+[![PHP version](https://img.shields.io/packagist/dependency-v/james-draper/archipelago/php)](https://packagist.org/packages/james-draper/archipelago)
+[![PHPStan level max](https://img.shields.io/badge/PHPStan-level%20max-brightgreen)](phpstan.neon.src.dist)
+[![License](https://img.shields.io/packagist/l/james-draper/archipelago)](LICENSE)
 
 **A PHP refactoring framework for legacy codebases, compatible with all versions from 5.0.0 onwards.**
 
