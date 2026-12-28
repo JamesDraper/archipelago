@@ -17,6 +17,7 @@ require dirname(__FILE__) . '/src/Archipelago/Island/Boundary/Adapter.php';
 // Exceptions
 require dirname(__FILE__) . '/src/Archipelago/Exception.php';
 require dirname(__FILE__) . '/src/Archipelago/BadValueException.php';
+require dirname(__FILE__) . '/src/Archipelago/TypeException.php';
 
 // Type Exception Factory
 require dirname(__FILE__) . '/src/Archipelago/Internal/TypeExceptionFactory.php';
