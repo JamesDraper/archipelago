@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Unit;
 
-use Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory;
 use Archipelago_Internal_Registry_UnactivatedIslandRegistry;
 use Archipelago_Internal_Registry_ActivatedIslandRegistry;
 use Archipelago_Island_Boundary_Adapter;
@@ -25,8 +24,6 @@ use Mockery;
 
 final class RootTest extends TestCase
 {
-    private Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory&MockInterface $badValueExceptionFactory;
-
     private Archipelago_Internal_Registry_UnactivatedIslandRegistry&MockInterface $unactivatedRegistry;
 
     private Archipelago_Internal_Registry_ActivatedIslandRegistry&MockInterface $activatedRegistry;
@@ -257,14 +254,12 @@ final class RootTest extends TestCase
     {
         parent::setUp();
 
-        $this->badValueExceptionFactory = Mockery::mock(Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory::class);
         $this->unactivatedRegistry = Mockery::mock(Archipelago_Internal_Registry_UnactivatedIslandRegistry::class);
         $this->activatedRegistry = Mockery::mock(Archipelago_Internal_Registry_ActivatedIslandRegistry::class);
         $this->islandFactory = Mockery::mock(Archipelago_Internal_IslandFactory::class);
         $this->invoker = Mockery::mock(Archipelago_Internal_Invoker::class);
 
         $this->root = new Archipelago_Internal_Root(
-            $this->badValueExceptionFactory,
             $this->unactivatedRegistry,
             $this->activatedRegistry,
             $this->islandFactory,

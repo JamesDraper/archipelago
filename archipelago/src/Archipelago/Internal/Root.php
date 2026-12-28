@@ -11,11 +11,6 @@ class Archipelago_Internal_Root
     private static $instance = null;
 
     /**
-     * @var Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory
-     */
-    private $badValueExceptionFactory;
-
-    /**
      * @var Archipelago_Internal_Registry_UnactivatedIslandRegistry
      */
     private $unactivatedRegistry;
@@ -41,21 +36,18 @@ class Archipelago_Internal_Root
     public static function getInstance()
     {
         if (self::$instance === null) {
-            require_once dirname(__FILE__) . '/ExceptionFactory/BadValueExceptionFactory.php';
             require_once dirname(__FILE__) . '/Registry/Registry.php';
             require_once dirname(__FILE__) . '/Registry/UnactivatedIslandRegistry.php';
             require_once dirname(__FILE__) . '/Registry/ActivatedIslandRegistry.php';
             require_once dirname(__FILE__) . '/IslandFactory.php';
             require_once dirname(__FILE__) . '/Invoker.php';
 
-            $badValueExceptionFactory = Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory::getInstance();
             $unactivatedIslandRegistry = Archipelago_Internal_Registry_UnactivatedIslandRegistry::getInstance();
             $activatedIslandRegistry = Archipelago_Internal_Registry_ActivatedIslandRegistry::getInstance();
             $islandFactory = Archipelago_Internal_IslandFactory::getInstance();
             $invoker = Archipelago_Internal_Invoker::getInstance();
 
             self::$instance = new self(
-                $badValueExceptionFactory,
                 $unactivatedIslandRegistry,
                 $activatedIslandRegistry,
                 $islandFactory,
@@ -67,13 +59,11 @@ class Archipelago_Internal_Root
     }
 
     public function __construct(
-        Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory $badValueExceptionFactory,
         Archipelago_Internal_Registry_UnactivatedIslandRegistry $unactivatedRegistry,
         Archipelago_Internal_Registry_ActivatedIslandRegistry $activatedRegistry,
         Archipelago_Internal_IslandFactory $islandFactory,
         Archipelago_Internal_Invoker $invoker
     ) {
-        $this->badValueExceptionFactory = $badValueExceptionFactory;
         $this->unactivatedRegistry = $unactivatedRegistry;
         $this->activatedRegistry = $activatedRegistry;
         $this->islandFactory = $islandFactory;
