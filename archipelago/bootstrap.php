@@ -14,35 +14,27 @@ require dirname(__FILE__) . '/src/Archipelago/Island/Boundary/Bootstrapper.php';
 require dirname(__FILE__) . '/src/Archipelago/Island/Boundary/Configurator.php';
 require dirname(__FILE__) . '/src/Archipelago/Island/Boundary/Adapter.php';
 
+// Island
+require dirname(__FILE__) . '/src/Archipelago/Island.php';
+
+// Archipelago
+require dirname(__FILE__) . '/src/Archipelago.php';
+
 // Exceptions
 require dirname(__FILE__) . '/src/Archipelago/Exception.php';
 require dirname(__FILE__) . '/src/Archipelago/BadValueException.php';
 require dirname(__FILE__) . '/src/Archipelago/TypeException.php';
 
-// Type Exception Factory
-require dirname(__FILE__) . '/src/Archipelago/Internal/TypeExceptionFactory.php';
-
-// Invoker
-require dirname(__FILE__) . '/src/Archipelago/Internal/Invoker.php';
-
-// Type Formatter
+// Internal
 require dirname(__FILE__) . '/src/Archipelago/Internal/TypeFormatter.php';
-
-// Null boundary
-require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullBootstrapper.php';
-require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullConfigurator.php';
-require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullAdapter.php';
-
-// Validators
+require dirname(__FILE__) . '/src/Archipelago/Internal/TypeExceptionFactory.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/Invoker.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/NameValidator.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/IngressValidator.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/BootstrapperValidator.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/ConfiguratorValidator.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/AdapterValidator.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/Validator.php';
-
-// Island
-require dirname(__FILE__) . '/src/Archipelago/Island.php';
-
-// Archipelago
-require dirname(__FILE__) . '/src/Archipelago.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullBootstrapper.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullConfigurator.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullAdapter.php';
