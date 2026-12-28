@@ -6,7 +6,6 @@ namespace Tests\Unit\Validator;
 
 use Archipelago_Internal_Validator_NameValidator;
 use Archipelago_Internal_ExceptionFactory_TypeExceptionFactory;
-use Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory;
 use Archipelago_BadValueException;
 use Archipelago_TypeException;
 use Archipelago_Island;
@@ -25,8 +24,6 @@ use stdClass;
 final class NameValidatorTest extends TestCase
 {
     private Archipelago_Internal_ExceptionFactory_TypeExceptionFactory&MockInterface $typeExceptionFactory;
-
-    private Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory&MockInterface $badValueExceptionFactory;
 
     private Archipelago_Internal_Validator_NameValidator $validator;
 
@@ -153,31 +150,7 @@ final class NameValidatorTest extends TestCase
         parent::setUp();
 
         $this->typeExceptionFactory = Mockery::mock(Archipelago_Internal_ExceptionFactory_TypeExceptionFactory::class);
-        $this->badValueExceptionFactory = Mockery::mock(Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory::class);
-        $this->validator = new Archipelago_Internal_Validator_NameValidator(
-            $this->typeExceptionFactory,
-            $this->badValueExceptionFactory,
-        );
-    }
-
-    private function assertThrowsBadValueFactoryException(string $message, callable $action): void
-    {
-        $exception = Mockery::mock(Archipelago_BadValueException::class);
-
-        $this->badValueExceptionFactory
-            ->expects()
-            ->make($message)
-            ->andReturn($exception);
-
-        try {
-            $action();
-        } catch (Archipelago_BadValueException $thrown) {
-            $this->assertSame($exception, $thrown);
-
-            return;
-        }
-
-        $this->fail('Expected ' . Archipelago_BadValueException::class . ' to be thrown.');
+        $this->validator = new Archipelago_Internal_Validator_NameValidator($this->typeExceptionFactory);
     }
 
     private function assertThrowsFactoryException(Archipelago_Island $island, mixed $name): void

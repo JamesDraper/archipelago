@@ -10,17 +10,9 @@ class Archipelago_Internal_Validator_NameValidator
      */
     private $typeExceptionFactory;
 
-    /**
-     * @var Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory
-     */
-    private $badValueExceptionFactory;
-
-    public function __construct(
-        Archipelago_Internal_ExceptionFactory_TypeExceptionFactory $typeExceptionFactory,
-        Archipelago_Internal_ExceptionFactory_BadValueExceptionFactory $badValueExceptionFactory
-    ) {
+    public function __construct(Archipelago_Internal_ExceptionFactory_TypeExceptionFactory $typeExceptionFactory)
+    {
         $this->typeExceptionFactory = $typeExceptionFactory;
-        $this->badValueExceptionFactory = $badValueExceptionFactory;
     }
 
     /**
