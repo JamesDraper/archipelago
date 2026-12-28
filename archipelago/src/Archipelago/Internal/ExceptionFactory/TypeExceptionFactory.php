@@ -6,23 +6,6 @@
 class Archipelago_Internal_ExceptionFactory_TypeExceptionFactory
 {
     /**
-     * @var self|null
-     */
-    private static $instance = null;
-
-    /**
-     * @return self
-     */
-    public static function getInstance()
-    {
-        if (self::$instance === null) {
-            self::$instance = new self();
-        }
-
-        return self::$instance;
-    }
-
-    /**
      * @param string|object $pathOrObject
      * @param string $method
      * @param int $position

@@ -41,7 +41,7 @@ class Archipelago_Internal_Root
             require_once dirname(__FILE__) . '/Registry/ActivatedIslandRegistry.php';
             require_once dirname(__FILE__) . '/IslandFactory.php';
 
-            $typeExceptionFactory = Archipelago_Internal_ExceptionFactory_TypeExceptionFactory::getInstance();
+            $typeExceptionFactory = new Archipelago_Internal_ExceptionFactory_TypeExceptionFactory();
 
             $validator = new Archipelago_Internal_Validator_Validator(
                 new Archipelago_Internal_Validator_NameValidator($typeExceptionFactory),
