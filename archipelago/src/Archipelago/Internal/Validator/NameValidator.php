@@ -49,7 +49,7 @@ class Archipelago_Internal_Validator_NameValidator
     public function assertNotEmpty($name)
     {
         if ('' === $name) {
-            throw $this->badValueExceptionFactory->make('Island name cannot be empty.');
+            throw new Archipelago_BadValueException('Island name cannot be empty.');
         }
     }
 
@@ -64,7 +64,7 @@ class Archipelago_Internal_Validator_NameValidator
             $message = 'Island name must be lowercase letters, numbers, underscores, and dots only.'
                 . ' It must begin with a lowercase letter. Got "%s".';
 
-            throw $this->badValueExceptionFactory->make(sprintf($message, $name));
+            throw new Archipelago_BadValueException(sprintf($message, $name));
         }
     }
 }

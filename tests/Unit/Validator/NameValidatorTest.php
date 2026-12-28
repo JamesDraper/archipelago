@@ -84,10 +84,10 @@ final class NameValidatorTest extends TestCase
     #[Test]
     public function it_throws_when_the_name_is_empty(): void
     {
-        $this->assertThrowsBadValueFactoryException(
-            'Island name cannot be empty.',
-            fn() => $this->validator->assertNotEmpty(''),
-        );
+        $this->expectException(Archipelago_BadValueException::class);
+        $this->expectExceptionMessage('Island name cannot be empty.');
+
+        $this->validator->assertNotEmpty('');
     }
 
     #[Test]
@@ -120,10 +120,10 @@ final class NameValidatorTest extends TestCase
         $expectedMessage = 'Island name must be lowercase letters, numbers, underscores, and dots only.'
             . ' It must begin with a lowercase letter. Got "' . $name . '".';
 
-        $this->assertThrowsBadValueFactoryException(
-            $expectedMessage,
-            fn() => $this->validator->assertNameValid($name),
-        );
+        $this->expectException(Archipelago_BadValueException::class);
+        $this->expectExceptionMessage($expectedMessage);
+
+        $this->validator->assertNameValid($name);
     }
 
     /**
