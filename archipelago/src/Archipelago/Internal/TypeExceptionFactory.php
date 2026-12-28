@@ -115,8 +115,6 @@ class Archipelago_Internal_TypeExceptionFactory
      */
     private function formatType($value)
     {
-        require_once dirname(__FILE__) . '/TypeFormatter.php';
-
         return Archipelago_Internal_TypeFormatter::format($value);
     }
 
