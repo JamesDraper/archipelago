@@ -36,11 +36,6 @@ class Archipelago_Internal_Root
     public static function getInstance()
     {
         if (self::$instance === null) {
-            require_once dirname(__FILE__) . '/Registry/Registry.php';
-            require_once dirname(__FILE__) . '/Registry/UnactivatedIslandRegistry.php';
-            require_once dirname(__FILE__) . '/Registry/ActivatedIslandRegistry.php';
-            require_once dirname(__FILE__) . '/IslandFactory.php';
-
             $typeExceptionFactory = new Archipelago_Internal_TypeExceptionFactory();
 
             $validator = new Archipelago_Internal_Validator_Validator(

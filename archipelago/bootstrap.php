@@ -40,3 +40,7 @@ require dirname(__FILE__) . '/src/Archipelago/Internal/Validator/Validator.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullBootstrapper.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullConfigurator.php';
 require dirname(__FILE__) . '/src/Archipelago/Internal/Boundary/NullAdapter.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/Registry/Registry.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/Registry/UnactivatedIslandRegistry.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/Registry/ActivatedIslandRegistry.php';
+require dirname(__FILE__) . '/src/Archipelago/Internal/IslandFactory.php';
