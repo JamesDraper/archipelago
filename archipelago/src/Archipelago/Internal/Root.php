@@ -44,9 +44,22 @@ class Archipelago_Internal_Root
 
             $typeExceptionFactory = Archipelago_Internal_ExceptionFactory_TypeExceptionFactory::getInstance();
 
+            $validator = new Archipelago_Internal_Validator_Validator(
+                new Archipelago_Internal_Validator_NameValidator($typeExceptionFactory),
+                new Archipelago_Internal_Validator_IngressValidator($typeExceptionFactory),
+                new Archipelago_Internal_Validator_BootstrapperValidator($typeExceptionFactory),
+                new Archipelago_Internal_Validator_ConfiguratorValidator($typeExceptionFactory),
+                new Archipelago_Internal_Validator_AdapterValidator($typeExceptionFactory)
+            );
+
+            $nullBootstrapper = new Archipelago_Internal_Boundary_NullBootstrapper();
+            $nullConfigurator = new Archipelago_Internal_Boundary_NullConfigurator();
+            $nullAdapter = new Archipelago_Internal_Boundary_NullAdapter($typeExceptionFactory);
+
+            $islandFactory = new Archipelago_Internal_IslandFactory($validator, $nullBootstrapper, $nullConfigurator, $nullAdapter);
+
             $unactivatedIslandRegistry = Archipelago_Internal_Registry_UnactivatedIslandRegistry::getInstance();
             $activatedIslandRegistry = Archipelago_Internal_Registry_ActivatedIslandRegistry::getInstance();
-            $islandFactory = Archipelago_Internal_IslandFactory::getInstance();
             $invoker = new Archipelago_Internal_Invoker($typeExceptionFactory);
 
             self::$instance = new self(
