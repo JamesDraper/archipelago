@@ -99,10 +99,7 @@ class Archipelago_Internal_Root
             $activatedIsland = $this->activatedRegistry->get($name);
 
             if (null === $activatedIsland) {
-                throw $this->badValueExceptionFactory->make(sprintf(
-                    'No island registered named "%s".',
-                    $name
-                ));
+                throw new Archipelago_BadValueException(sprintf('No island registered named "%s".', $name));
             }
         }
 
@@ -124,7 +121,7 @@ class Archipelago_Internal_Root
         $name = $internalIsland->getName();
 
         if ((null !== $this->unactivatedRegistry->get($name)) || (null !== $this->activatedRegistry->get($name))) {
-            throw $this->badValueExceptionFactory->make(sprintf(
+            throw new Archipelago_BadValueException(sprintf(
                 'Island already registered named "%s".',
                 $name
             ));

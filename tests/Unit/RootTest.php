@@ -77,6 +77,9 @@ final class RootTest extends TestCase
     #[Test]
     public function it_throws_when_registering_an_island_that_is_already_registered_unactivated(): void
     {
+        $this->expectException(Archipelago_BadValueException::class);
+        $this->expectExceptionMessage('Island already registered named "island".');
+
         $island = Mockery::mock(Archipelago_Island::class);
         $internalIsland = Mockery::mock(Archipelago_Internal_Island::class);
         $existingIsland = Mockery::mock(Archipelago_Internal_Island::class);
@@ -104,15 +107,15 @@ final class RootTest extends TestCase
             ->get('island')
             ->andReturn($existingIsland);
 
-        $this->assertThrowsFactoryException(
-            'Island already registered named "island".',
-            fn() => $this->root->register($island),
-        );
+        $this->root->register($island);
     }
 
     #[Test]
     public function it_throws_when_registering_an_island_that_is_already_registered_activated(): void
     {
+        $this->expectException(Archipelago_BadValueException::class);
+        $this->expectExceptionMessage('Island already registered named "island".');
+
         $island = Mockery::mock(Archipelago_Island::class);
         $existingIsland = Mockery::mock(Archipelago_Internal_Island::class);
         $internalIsland = Mockery::mock(Archipelago_Internal_Island::class);
@@ -140,10 +143,7 @@ final class RootTest extends TestCase
             ->get('island')
             ->andReturn(null);
 
-        $this->assertThrowsFactoryException(
-            'Island already registered named "island".',
-            fn() => $this->root->register($island),
-        );
+        $this->root->register($island);
     }
 
     #[Test]
@@ -233,6 +233,9 @@ final class RootTest extends TestCase
     #[Test]
     public function it_throws_when_running_an_island_that_is_not_registered(): void
     {
+        $this->expectException(Archipelago_BadValueException::class);
+        $this->expectExceptionMessage('No island registered named "island".');
+
         $request = Mockery::mock(Archipelago_Island_Outer_Request::class);
 
         $this
@@ -247,10 +250,7 @@ final class RootTest extends TestCase
             ->get('island')
             ->andReturn(null);
 
-        $this->assertThrowsFactoryException(
-            'No island registered named "island".',
-            fn() => $this->root->run('island', $request),
-        );
+        $this->root->run('island', $request);
     }
 
     protected function setUp(): void
@@ -270,25 +270,5 @@ final class RootTest extends TestCase
             $this->islandFactory,
             $this->invoker,
         );
-    }
-
-    private function assertThrowsFactoryException(string $message, callable $action): void
-    {
-        $exception = Mockery::mock(Archipelago_BadValueException::class);
-
-        $this->badValueExceptionFactory
-            ->expects()
-            ->make($message)
-            ->andReturn($exception);
-
-        try {
-            $action();
-        } catch (Archipelago_BadValueException $thrown) {
-            $this->assertSame($exception, $thrown);
-
-            return;
-        }
-
-        $this->fail('Expected ' . Archipelago_BadValueException::class . ' to be thrown.');
     }
 }
