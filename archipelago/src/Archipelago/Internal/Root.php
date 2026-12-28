@@ -40,7 +40,6 @@ class Archipelago_Internal_Root
             require_once dirname(__FILE__) . '/Registry/UnactivatedIslandRegistry.php';
             require_once dirname(__FILE__) . '/Registry/ActivatedIslandRegistry.php';
             require_once dirname(__FILE__) . '/IslandFactory.php';
-            require_once dirname(__FILE__) . '/Invoker.php';
 
             $typeExceptionFactory = Archipelago_Internal_ExceptionFactory_TypeExceptionFactory::getInstance();
 
