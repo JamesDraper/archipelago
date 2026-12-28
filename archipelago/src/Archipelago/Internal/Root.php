@@ -42,10 +42,12 @@ class Archipelago_Internal_Root
             require_once dirname(__FILE__) . '/IslandFactory.php';
             require_once dirname(__FILE__) . '/Invoker.php';
 
+            $typeExceptionFactory = Archipelago_Internal_ExceptionFactory_TypeExceptionFactory::getInstance();
+
             $unactivatedIslandRegistry = Archipelago_Internal_Registry_UnactivatedIslandRegistry::getInstance();
             $activatedIslandRegistry = Archipelago_Internal_Registry_ActivatedIslandRegistry::getInstance();
             $islandFactory = Archipelago_Internal_IslandFactory::getInstance();
-            $invoker = Archipelago_Internal_Invoker::getInstance();
+            $invoker = new Archipelago_Internal_Invoker($typeExceptionFactory);
 
             self::$instance = new self(
                 $unactivatedIslandRegistry,
